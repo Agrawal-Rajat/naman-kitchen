@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Winter Snow & Christmas Overlay
+   GPU-composited animations (transform & opacity only) gated behind
+   prefers-reduced-motion: no-preference for calm static fallback.
+   ========================================================================== */
+
+.festive-frost-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      120% 24% at 50% 0%,
+      rgba(125, 211, 252, 0.26) 0%,
+      rgba(96, 165, 250, 0.11) 48%,
+      transparent 100%
+    ),
+    radial-gradient(
+      120% 24% at 50% 100%,
+      rgba(125, 211, 252, 0.24) 0%,
+      rgba(96, 165, 250, 0.1) 48%,
+      transparent 100%
+    );
+}
+
+.festive-snow-flake {
+  position: absolute;
+  top: 0;
+  left: var(--flake-left, 50%);
+  opacity: 0;
+  transform: translate3d(0, -10vh, 0);
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.festive-snow-flake--far {
+  width: var(--flake-size, 4px);
+  height: var(--flake-size, 4px);
+  border-radius: 9999px;
+  background-color: rgba(147, 197, 253, 0.88);
+  box-shadow: 0 0 3px rgba(52, 43, 112, 0.28);
+}
+
+.festive-snow-flake--mid {
+  width: var(--flake-size, 8px);
+  height: var(--flake-size, 8px);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(147, 197, 253, 0.9) 55%,
+    rgba(56, 189, 248, 0.35) 100%
+  );
+  box-shadow:
+    0 1px 4px rgba(52, 43, 112, 0.28),
+    0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+.festive-snow-flake--near {
+  font-size: var(--flake-size, 17px);
+  line-height: 1;
+  color: #e0f2fe;
+  text-shadow:
+    0 1px 3px rgba(30, 58, 138, 0.5),
+    0 0 10px rgba(56, 189, 248, 0.65);
+}
+
+/* Calm static state when paused */
+.festive-snow-layer[data-paused='true'] .festive-snow-flake {
+  animation-play-state: paused;
+}
+
+/* Default calm state for string light bulbs */
+.festive-light-bulb {
+  opacity: 0.88;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.festive-light-halo {
+  opacity: 0.38;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .festive-snow-flake {
+    animation-name: festive-snow-fall;
+    animation-duration: var(--flake-duration, 14s);
+    animation-delay: var(--flake-delay, 0s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .festive-light-bulb {
+    animation-name: festive-bulb-pulse;
+    animation-duration: var(--bulb-duration, 4.2s);
+    animation-delay: var(--bulb-delay, 0s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .festive-light-halo {
+    animation-name: festive-halo-pulse;
+    animation-duration: var(--bulb-duration, 4.2s);
+    animation-delay: var(--bulb-delay, 0s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes festive-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  8% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 24px), 50vh, 0) rotate(calc(var(--fall-rotate, 180deg) * 0.5));
+  }
+  92% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sway-x, 24px) * -0.5), 108vh, 0) rotate(var(--fall-rotate, 180deg));
+  }
+}
+
+@keyframes festive-bulb-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes festive-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.12);
+  }
+}

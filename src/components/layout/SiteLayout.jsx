@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import FestiveOverlay from '../festive/FestiveOverlay';
 import ScrollToTop from '../../hooks/useScrollToTop';
 import { PhoneCall } from 'lucide-react';
 import { WhatsAppIcon } from '../common/Icons';
@@ -14,6 +15,9 @@ export default function SiteLayout() {
 
       {/* Global Navbar */}
       <Navbar />
+
+      {/* Modular Festive Theme Overlay */}
+      <FestiveOverlay />
 
       {/* Page Content */}
       <main className="flex-1 w-full" id="main-content">
